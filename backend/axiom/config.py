@@ -11,6 +11,10 @@ def data_dir() -> Path:
     override = os.environ.get("AXIOM_DATA_DIR")
     path = Path(override) if override else Path(__file__).resolve().parents[1] / "data"
     path.mkdir(parents=True, exist_ok=True)
+    try:
+        os.chmod(path, 0o700)
+    except OSError:
+        pass
     return path
 
 
@@ -27,6 +31,11 @@ def configure_logging() -> None:
     stream = logging.StreamHandler()
     stream.setFormatter(formatter)
     root.addHandler(stream)
-    file_handler = logging.FileHandler(data_dir() / "axiom.log", encoding="utf-8")
+    log_path = data_dir() / "axiom.log"
+    file_handler = logging.FileHandler(log_path, encoding="utf-8")
     file_handler.setFormatter(formatter)
     root.addHandler(file_handler)
+    try:
+        os.chmod(log_path, 0o600)
+    except OSError:
+        pass

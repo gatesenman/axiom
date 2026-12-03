@@ -89,3 +89,28 @@ class UrlCleanTests(unittest.TestCase):
             clean_proxy_url("file://127.0.0.1")
         with self.assertRaises(AxiomError):
             clean_proxy_url("socks5://")
+
+
+from axiom.config import configure_logging, data_dir
+
+
+class DataDirModeTests(unittest.TestCase):
+    def setUp(self):
+        self._tmp = tempfile.TemporaryDirectory()
+        os.environ["AXIOM_DATA_DIR"] = self._tmp.name
+
+    def tearDown(self):
+        os.environ.pop("AXIOM_DATA_DIR", None)
+        self._tmp.cleanup()
+
+    def test_data_dir_and_log_are_restricted(self):
+        path = data_dir()
+        self.assertEqual(path, Path(self._tmp.name))
+        self.assertEqual(stat.S_IMODE(path.stat().st_mode), 0o700)
+        # Reset handlers so configure_logging actually opens the file.
+        import logging
+        logging.getLogger().handlers.clear()
+        configure_logging()
+        log = path / "axiom.log"
+        self.assertTrue(log.is_file())
+        self.assertEqual(stat.S_IMODE(log.stat().st_mode), 0o600)
