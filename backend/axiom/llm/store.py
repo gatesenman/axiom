@@ -17,6 +17,7 @@ from axiom.llm.gateway import run_chain, test_connection
 from axiom.llm.providers import GROUPS, PRESETS, ROLES, ModelSpec, find_model, preset_for
 from axiom.llm.types import ChatMessage, ChatRequest, ChatResult, Connection, ToolSpec
 from axiom.security import decrypt_secret, encrypt_secret, mask_secret
+from axiom.neturl import clean_http_url, clean_proxy_url
 
 _USAGE_LOCK = threading.Lock()
 _ID_RE = re.compile(r"^[a-z][a-z0-9-]{1,40}$")
@@ -669,21 +670,11 @@ def _sync_legacy_from_planner(session: Session, roles: dict) -> None:
 
 
 def _clean_url(value: str) -> str:
-    text = value.strip()
-    if not text:
-        return ""
-    if not text.startswith(("http://", "https://")):
-        raise AxiomError("接口地址需要以 http:// 或 https:// 开头。", "The base URL must start with http:// or https://.")
-    return text[:300]
+    return clean_http_url(value)
 
 
 def _clean_proxy(value: str) -> str:
-    text = value.strip()
-    if not text:
-        return ""
-    if not text.lower().startswith(("http://", "https://", "socks5://", "socks5h://", "socks://")):
-        raise AxiomError("代理地址需要以 http://、https:// 或 socks5:// 开头。", "A proxy URL must start with http://, https://, or socks5://.")
-    return text[:300]
+    return clean_proxy_url(value)
 
 
 def _document(rows: dict) -> dict:
