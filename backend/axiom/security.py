@@ -20,13 +20,21 @@ def hash_password(password: str, salt: bytes | None = None) -> str:
 
 def verify_password(password: str, stored: str) -> bool:
     try:
-        algorithm, rounds, salt_hex, digest_hex = stored.split("$", 3)
+        algorithm, rounds_s, salt_hex, digest_hex = stored.split("$", 3)
+        rounds = int(rounds_s)
+        salt = bytes.fromhex(salt_hex)
+        expected = bytes.fromhex(digest_hex)
     except ValueError:
         return False
     if algorithm != "pbkdf2_sha256":
         return False
-    digest = hashlib.pbkdf2_hmac("sha256", password.encode("utf-8"), bytes.fromhex(salt_hex), int(rounds))
-    return hmac.compare_digest(digest.hex(), digest_hex)
+    # A huge iteration count in a stored hash would stall the login path.
+    if rounds < 1 or rounds > 500_000:
+        return False
+    digest = hashlib.pbkdf2_hmac("sha256", password.encode("utf-8"), salt, rounds)
+    if len(digest) != len(expected):
+        return False
+    return hmac.compare_digest(digest, expected)
 
 
 def new_token() -> str:
