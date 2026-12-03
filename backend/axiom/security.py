@@ -71,8 +71,9 @@ def decrypt_secret(value: str) -> str:
 
 
 def mask_secret(value: str) -> str:
+    """UI hint that does not leak a long secret suffix."""
     if not value:
         return ""
-    if len(value) <= 4:
-        return "••••"
-    return "••••" + value[-4:]
+    if len(value) <= 8:
+        return "••••••••"
+    return "••••" + value[-2:]

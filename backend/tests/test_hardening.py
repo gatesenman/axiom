@@ -52,3 +52,18 @@ class SecretKeyModeTests(unittest.TestCase):
         os.chmod(key_path, 0o644)
         self.assertEqual(decrypt_secret(token), "sk-live-secret")
         self.assertEqual(stat.S_IMODE(key_path.stat().st_mode), 0o600)
+
+
+from axiom.security import mask_secret
+
+
+class SecretMaskTests(unittest.TestCase):
+    def test_mask_hides_prefix_and_most_of_the_suffix(self):
+        secret = "sk-live-secret-value"
+        hint = mask_secret(secret)
+        self.assertNotIn("sk-", hint)
+        self.assertNotIn("live", hint)
+        self.assertNotIn(secret[-4:], hint)
+        self.assertTrue(hint.endswith("ue"))
+        self.assertEqual(mask_secret("abcd"), "••••••••")
+        self.assertEqual(mask_secret(""), "")
