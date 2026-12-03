@@ -67,3 +67,25 @@ class SecretMaskTests(unittest.TestCase):
         self.assertTrue(hint.endswith("ue"))
         self.assertEqual(mask_secret("abcd"), "••••••••")
         self.assertEqual(mask_secret(""), "")
+
+
+from axiom.errors import AxiomError
+from axiom.neturl import clean_http_url, clean_proxy_url
+
+
+class UrlCleanTests(unittest.TestCase):
+    def test_http_urls_need_a_host_and_no_credentials(self):
+        self.assertEqual(clean_http_url("  https://api.openai.com/v1  "), "https://api.openai.com/v1")
+        self.assertEqual(clean_http_url("http://127.0.0.1:8080/v1"), "http://127.0.0.1:8080/v1")
+        self.assertEqual(clean_http_url(""), "")
+        for bad in ("file:///etc/passwd", "https://", "javascript:alert(1)", "https://user:pass@api.openai.com/v1", "ftp://example.com"):
+            with self.subTest(bad=bad):
+                with self.assertRaises(AxiomError):
+                    clean_http_url(bad)
+
+    def test_proxy_urls_require_a_host(self):
+        self.assertEqual(clean_proxy_url("socks5://127.0.0.1:1080"), "socks5://127.0.0.1:1080")
+        with self.assertRaises(AxiomError):
+            clean_proxy_url("file://127.0.0.1")
+        with self.assertRaises(AxiomError):
+            clean_proxy_url("socks5://")
