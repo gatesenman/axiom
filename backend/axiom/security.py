@@ -48,7 +48,10 @@ def _fernet() -> Fernet:
     else:
         key = Fernet.generate_key()
         path.write_bytes(key)
+    try:
         os.chmod(path, 0o600)
+    except OSError:
+        pass
     return Fernet(key)
 
 

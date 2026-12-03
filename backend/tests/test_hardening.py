@@ -31,3 +31,24 @@ class PasswordTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+from axiom.security import decrypt_secret, encrypt_secret
+
+
+class SecretKeyModeTests(unittest.TestCase):
+    def setUp(self):
+        self._tmp = tempfile.TemporaryDirectory()
+        os.environ["AXIOM_DATA_DIR"] = self._tmp.name
+
+    def tearDown(self):
+        os.environ.pop("AXIOM_DATA_DIR", None)
+        self._tmp.cleanup()
+
+    def test_existing_world_readable_key_is_tightened(self):
+        key_path = Path(self._tmp.name) / "secret.key"
+        token = encrypt_secret("sk-live-secret")
+        self.assertEqual(decrypt_secret(token), "sk-live-secret")
+        os.chmod(key_path, 0o644)
+        self.assertEqual(decrypt_secret(token), "sk-live-secret")
+        self.assertEqual(stat.S_IMODE(key_path.stat().st_mode), 0o600)
