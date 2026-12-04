@@ -34,6 +34,10 @@ python3 -m venv .venv
 
 *Problema de asignación: pestañas de requisitos y ciclo de vida*
 
+![Resultados del solver del modelo de mix de productos: objetivo 1,628.5714 de HiGHS](docs/screenshots/03-solver-results.png)
+
+*Resultados del solver del modelo de mix de productos: objetivo 1,628.5714 de HiGHS*
+
 ## Funciones
 
 - Lenguaje natural → AML → carrera de resolutores (HiGHS, CBC, SCIP, OR-Tools, ECOS, SciPy y resolutores comerciales opcionales).

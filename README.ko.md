@@ -34,6 +34,10 @@ python3 -m venv .venv
 
 *할당 문제: 요구사항과 라이프사이클 탭*
 
+![제품 조합 모델의 솔버 결과: HiGHS 목적값 1,628.5714](docs/screenshots/03-solver-results.png)
+
+*제품 조합 모델의 솔버 결과: HiGHS 목적값 1,628.5714*
+
 ## 기능
 
 - 자연어 → AML → 솔버 경합(HiGHS, CBC, SCIP, OR-Tools, ECOS, SciPy, 그리고 선택적 상용 솔버).
