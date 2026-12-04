@@ -16,6 +16,10 @@
 
 *「指派問題」的需求與生命周期視圖*
 
+![產品組合模型的求解結果：HiGHS 給出目標值 1,628.5714](docs/screenshots/03-solver-results.png)
+
+*產品組合模型的求解結果：HiGHS 給出目標值 1,628.5714*
+
 ## 功能特色
 
 - 自然語言 → AML 建模語言 → 多求解器競賽（HiGHS、CBC、SCIP、OR-Tools、ECOS、SciPy 等，也可配置商業求解器）。

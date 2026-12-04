@@ -34,6 +34,10 @@ python3 -m venv .venv
 
 *Problème d’affectation : onglets exigences et cycle de vie*
 
+![Résultats du solveur pour le modèle de mix produits : objectif 1 628,5714 par HiGHS](docs/screenshots/03-solver-results.png)
+
+*Résultats du solveur pour le modèle de mix produits : objectif 1 628,5714 par HiGHS*
+
 ## Fonctionnalités
 
 - Langage naturel → AML → course de solveurs (HiGHS, CBC, SCIP, OR-Tools, ECOS, SciPy et solveurs commerciaux facultatifs).

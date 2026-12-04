@@ -34,6 +34,10 @@ python3 -m venv .venv
 
 *Assignment-problem issue: requirements and lifecycle tabs*
 
+![Solver results for the product-mix model: objective 1,628.5714 from HiGHS](docs/screenshots/03-solver-results.png)
+
+*Solver results for the product-mix model: objective 1,628.5714 from HiGHS*
+
 ## Features
 
 - Natural language → AML → solver racing (HiGHS, CBC, SCIP, OR-Tools, ECOS, SciPy, and optional commercial solvers).

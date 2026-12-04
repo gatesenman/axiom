@@ -34,6 +34,10 @@ python3 -m venv .venv
 
 *Problema de atribuição: separadores de requisitos e ciclo de vida*
 
+![Resultados do solver do modelo de mix de produtos: objetivo 1.628,5714 do HiGHS](docs/screenshots/03-solver-results.png)
+
+*Resultados do solver do modelo de mix de produtos: objetivo 1.628,5714 do HiGHS*
+
 ## Funcionalidades
 
 - Linguagem natural → AML → corrida de resolvedores (HiGHS, CBC, SCIP, OR-Tools, ECOS, SciPy e resolvedores comerciais opcionais).

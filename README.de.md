@@ -34,6 +34,10 @@ python3 -m venv .venv
 
 *Zuordnungsproblem: Anforderungen- und Lebenszyklus-Tabs*
 
+![Solver-Ergebnisse des Produktmix-Modells: Zielwert 1.628,5714 von HiGHS](docs/screenshots/03-solver-results.png)
+
+*Solver-Ergebnisse des Produktmix-Modells: Zielwert 1.628,5714 von HiGHS*
+
 ## Funktionen
 
 - Natürliche Sprache → AML → Solver-Wettlauf (HiGHS, CBC, SCIP, OR-Tools, ECOS, SciPy und optionale kommerzielle Solver).

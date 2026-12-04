@@ -34,6 +34,10 @@ python3 -m venv .venv
 
 *割当問題：要件とライフサイクルタブ*
 
+![製品組み合わせモデルのソルバー結果：HiGHS の目的値 1,628.5714](docs/screenshots/03-solver-results.png)
+
+*製品組み合わせモデルのソルバー結果：HiGHS の目的値 1,628.5714*
+
 ## 機能
 
 - 自然言語 → AML → ソルバー競合（HiGHS、CBC、SCIP、OR-Tools、ECOS、SciPy、および任意の商用ソルバー）。

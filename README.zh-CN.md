@@ -16,6 +16,10 @@
 
 *「指派问题」的需求与生命周期视图*
 
+![产品组合模型的求解结果：HiGHS 给出目标值 1,628.5714](docs/screenshots/03-solver-results.png)
+
+*产品组合模型的求解结果：HiGHS 给出目标值 1,628.5714*
+
 ## 功能特性
 
 - 自然语言 → AML 建模语言 → 多求解器竞赛（HiGHS、CBC、SCIP、OR-Tools、ECOS、SciPy 等，也可配置商业求解器）。
