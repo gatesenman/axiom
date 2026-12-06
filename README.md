@@ -24,6 +24,8 @@ cd backend
 python3 -m venv .venv
 .venv/bin/pip install -e ".[dev]"
 
+```
+
 ## Screenshots
 
 ![Axiom home: start modeling on the product-mix example](docs/screenshots/01-main.png)
@@ -68,7 +70,6 @@ npm install
 
 Keep both processes running:
 
-```bash
 
 ## Tech stack
 

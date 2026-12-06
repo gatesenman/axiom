@@ -24,6 +24,8 @@ cd backend
 python3 -m venv .venv
 .venv/bin/pip install -e ".[dev]"
 
+```
+
 ## Screenshots
 
 ![Axiom-Startseite: Modellierung am Produktmix-Beispiel starten](docs/screenshots/01-main.png)
@@ -68,7 +70,6 @@ npm install
 
 Lassen Sie beide Prozesse laufen:
 
-```bash
 
 ## Technik
 

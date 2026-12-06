@@ -24,6 +24,8 @@ cd backend
 python3 -m venv .venv
 .venv/bin/pip install -e ".[dev]"
 
+```
+
 ## スクリーンショット
 
 ![Axiom ホーム：製品組み合わせ例でモデリングを開始](docs/screenshots/01-main.png)
@@ -68,7 +70,6 @@ npm install
 
 両方のプロセスを動かしたままにしてください：
 
-```bash
 
 ## 技術スタック
 
