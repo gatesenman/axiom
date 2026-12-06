@@ -24,6 +24,8 @@ cd backend
 python3 -m venv .venv
 .venv/bin/pip install -e ".[dev]"
 
+```
+
 ## Captures d'écran
 
 ![Accueil Axiom : démarrer la modélisation sur l’exemple de mix produits](docs/screenshots/01-main.png)
@@ -68,7 +70,6 @@ npm install
 
 Laissez les deux processus en cours d'exécution :
 
-```bash
 
 ## Pile technique
 

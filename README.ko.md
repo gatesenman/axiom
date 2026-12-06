@@ -24,6 +24,8 @@ cd backend
 python3 -m venv .venv
 .venv/bin/pip install -e ".[dev]"
 
+```
+
 ## 스크린샷
 
 ![Axiom 홈: 제품 조합 예시에서 모델링 시작](docs/screenshots/01-main.png)
@@ -68,7 +70,6 @@ npm install
 
 두 프로세스를 계속 실행하세요:
 
-```bash
 
 ## 기술 스택
 
