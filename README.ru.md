@@ -70,7 +70,6 @@ npm install
 
 Оставьте оба процесса запущенными:
 
-
 ## Технологии
 
 - Рабочий стол: Electron + React + TypeScript + Vite + shadcn
@@ -95,8 +94,3 @@ npm install
 ```bash
 curl -s https://api.github.com/repos/gatesenman/axiom/releases/latest | python3 -c "import sys,json; d=json.load(sys.stdin); print(d.get('tag_name'), d.get('html_url'))"
 ```
-
-## 版权说明
-
-Copyright © 2026 gaosichun540（ken · https://x.com/gaosichun540）
-

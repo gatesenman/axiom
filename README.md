@@ -70,7 +70,6 @@ npm install
 
 Keep both processes running:
 
-
 ## Tech stack
 
 - Desktop: Electron + React + TypeScript + Vite + shadcn
@@ -99,8 +98,3 @@ This project is licensed under the MIT license. See the [LICENSE](LICENSE) file 
 ```bash
 curl -s https://api.github.com/repos/gatesenman/axiom/releases/latest | python3 -c "import sys,json; d=json.load(sys.stdin); print(d.get('tag_name'), d.get('html_url'))"
 ```
-
-## 版权说明
-
-Copyright © 2026 gaosichun540（ken · https://x.com/gaosichun540）
-
